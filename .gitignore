@@ -1,6 +1,14 @@
 */node_modules/**
-node_modules
+node_modules/
 extracted_data/
 .DS_Store
-
 *.DS_Store
+
+# LaTeX build artifacts
+latex_resume/*.aux
+latex_resume/*.fdb_latexmk
+latex_resume/*.fls
+latex_resume/*.log
+latex_resume/*.out
+latex_resume/*.synctex.gz
+latex_resume/*.xdv

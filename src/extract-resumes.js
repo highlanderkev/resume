@@ -2,7 +2,7 @@
 
 /**
  * Resume Data Extraction Pipeline
- * Extracts data from old_resumes/ and other_resumes/ folders
+ * Extracts data from old_resumes/ folder
  * Supports: PDF, TXT, JSON formats
  */
 
@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const pdfParse = require('pdf-parse');
 
-const FOLDERS = ['./old_resumes', './other_resumes'];
+const FOLDERS = ['./old_resumes'];
 const OUTPUT_DIR = './extracted_data';
 
 class ResumeExtractor {

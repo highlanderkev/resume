@@ -5,11 +5,8 @@ on:
     branches: [main, master]
     paths:
       - 'old_resumes/**'
-      - 'other_resumes/**'
       - 'resume.json'
-      - 'extract-resumes.js'
-      - 'resume-parser.js'
-      - 'pipeline.js'
+      - 'src/**'
   workflow_dispatch:
 
 permissions:
@@ -32,7 +29,7 @@ jobs:
         run: npm ci
 
       - name: Run extraction pipeline (JSON output)
-        run: node pipeline.js --json --output extracted_data/pipeline_results.json
+        run: node src/pipeline.js --json --output extracted_data/pipeline_results.json
 
       - name: Upload pipeline artifacts
         uses: actions/upload-artifact@v4

@@ -5,7 +5,7 @@ Repo for [JSON Resume](https://github.com/jsonresume/resume-cli)
 ## AI Agent Pipeline
 
 This repo ships a streamlined pipeline that AI agents can use to read, update, and process the resume data.  
-See **[AGENT_GUIDE.md](./AGENT_GUIDE.md)** for full instructions.
+See **[docs/AGENT_GUIDE.md](./docs/AGENT_GUIDE.md)** for full instructions.
 
 **Quick start (REST API):**
 ```bash
@@ -36,7 +36,7 @@ $ npm run validate
 | `npm run extract` | Extract raw data only |
 | `npm run parse` | Parse extracted data only |
 
-See [PIPELINE.md](./PIPELINE.md) for detailed pipeline documentation.
+See [docs/PIPELINE.md](./docs/PIPELINE.md) for detailed pipeline documentation.
 
 ## SaaS Links for generating Resume
 

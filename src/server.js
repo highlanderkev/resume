@@ -24,8 +24,8 @@ const path = require('path');
 const http = require('http');
 const { execSync } = require('child_process');
 
-const RESUME_PATH = path.join(__dirname, 'resume.json');
-const STATUS_PATH = path.join(__dirname, 'extracted_data', 'analysis.json');
+const RESUME_PATH = path.join(__dirname, '..', 'resume.json');
+const STATUS_PATH = path.join(__dirname, '..', 'extracted_data', 'analysis.json');
 const PORT = process.env.PORT || 3000;
 
 // ---------------------------------------------------------------------------
@@ -163,7 +163,7 @@ function deepMerge(target, source) {
 
 function validateResume() {
   try {
-    execSync('npm run validate', { cwd: __dirname, stdio: 'pipe' });
+    execSync('npm run validate', { cwd: path.join(__dirname, '..'), stdio: 'pipe' });
     return { valid: true };
   } catch (e) {
     return { valid: false, error: e.stderr ? e.stderr.toString() : e.message };

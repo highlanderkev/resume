@@ -8,13 +8,13 @@
     "validate": "resume validate",
     "export:pdf": "resume export resume.pdf --format pdf --theme short",
     "export:html": "resume export resume.html --format html --theme direct",
-    "extract": "node extract-resumes.js",
-    "parse": "node resume-parser.js",
-    "pipeline": "node pipeline.js",
+    "extract": "node src/extract-resumes.js",
+    "parse": "node src/resume-parser.js",
+    "pipeline": "node src/pipeline.js",
     "pipeline:clean": "rm -rf extracted_data && mkdir -p extracted_data",
     "pipeline:full": "npm run pipeline:clean && npm run pipeline",
-    "pipeline:json": "node pipeline.js --json",
-    "serve:api": "node server.js",
+    "pipeline:json": "node src/pipeline.js --json",
+    "serve:api": "node src/server.js",
     "test": "npm run validate"
   },
   "repository": {

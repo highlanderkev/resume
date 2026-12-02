@@ -5,9 +5,9 @@
 
 'use strict';
 
-const ResumeExtractor = require('./extract-resumes.js');
-const ResumeParser = require('./resume-parser.js');
-const PipelineOrchestrator = require('./pipeline.js');
+const ResumeExtractor = require('./src/extract-resumes.js');
+const ResumeParser = require('./src/resume-parser.js');
+const PipelineOrchestrator = require('./src/pipeline.js');
 
 module.exports = {
   ResumeExtractor,
