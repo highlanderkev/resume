@@ -38,8 +38,8 @@ jobs:
           path: extracted_data/
           retention-days: 30
 
-      - name: Commit updated extracted data and site
+      - name: Commit updated site
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: 'chore: update extracted pipeline data and public/index.html [skip ci]'
-          file_pattern: 'extracted_data/*.json extracted_data/*.md public/index.html'
+          commit_message: 'chore: update public/index.html from pipeline'
+          file_pattern: 'public/index.html'
