@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const ResumeExtractor = require('./extract-resumes.js');
 const ResumeParser = require('./resume-parser.js');
+const generateSite = require('./generate-site.js');
 
 class PipelineOrchestrator {
   constructor(options = {}) {
@@ -47,21 +48,26 @@ class PipelineOrchestrator {
 
     try {
       // Step 1: Extract raw data from files
-      this.logger.step(1, 3, 'Extracting raw data from resume files...');
+      this.logger.step(1, 4, 'Extracting raw data from resume files...');
       const extractor = new ResumeExtractor({ quiet: this.jsonMode });
       await extractor.run();
       const extractedData = extractor.extractedData;
 
       // Step 2: Parse extracted data
-      this.logger.step(2, 3, 'Parsing extracted data into structured format...');
+      this.logger.step(2, 4, 'Parsing extracted data into structured format...');
       const parser = new ResumeParser();
       const parsedResumes = parser.parseResumes(extractedData);
       parser.saveParsedResumes(parsedResumes, this.outputDir);
       this.logger.info(`Parsed ${parsedResumes.length} resumes`);
 
       // Step 3: Generate analysis and reports
-      this.logger.step(3, 3, 'Generating analysis reports...');
+      this.logger.step(3, 4, 'Generating analysis reports...');
       const analysis = this.generateAnalysis(extractedData, parsedResumes);
+
+      // Step 4: Generate public/index.html from resume.json + extracted analysis
+      this.logger.step(4, 4, 'Generating public/index.html...');
+      const siteResult = generateSite();
+      this.logger.success(`Site generated at: ${siteResult.outputPath}`);
 
       if (!this.jsonMode) {
         console.log(`\n${'='.repeat(60)}`);

@@ -1,1000 +1,924 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Kevin Westropp</title>
-    <meta name="description" content="Experienced software engineer and front-end developer with a proven track record in leading teams, coordinating projects, mentoring developers, and enhancing user experiences. Proficient in various technologies including React, Vue.js, JavaScript, HTML, CSS, and TypeScript. Holds a Master&#x27;s degree in Computer Science and has a strong commitment to delivering high-quality code and optimizing performance. Also actively involved in volunteer work, mentoring students and contributing to environmental initiatives.">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap">
-    <style>:root {
-  /* Colors */
-  --primaryColor: #212529;
-  --secondaryColor: #95a5a6;
-  --accentColor: #f1c40f;
-  --linkColor: #2ecc71;
-  --mutedColor: #f4f6f6;
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Kevin Westropp — Senior Fullstack Software Engineer</title>
+  <meta name="description" content="Highly accomplished Senior Fullstack Software Engineer with 8+ years of expertise in building scalable, serverless architectures on AWS with TypeScript and Python. Proven leader of cross-functional teams, consistently delivering innovative customer-first experiences and high-impact software solutions that enhance user engagement and drive significant business growth. Passionate about leveraging cutting-edge technologies and AI solutions to transform product experiences in dynamic environments.">
+  <style>
+    :root {
+      color-scheme: light dark;
 
-  /* Typography */
-  --ratio: 1.25;
-  --scale0: 1rem;
-  --scale1: calc(var(--scale0) * var(--ratio));
-  --scale2: calc(var(--scale1) * var(--ratio));
-  --scale3: calc(var(--scale2) * var(--ratio));
-  --scale4: calc(var(--scale3) * var(--ratio));
-  --scale5: calc(var(--scale4) * var(--ratio));
-}
+      --bg-light: #ffffff;
+      --bg-dark: #0f1419;
+      --surface-light: #f6f8fa;
+      --surface-dark: #18202a;
+      --text-light: #1a202c;
+      --text-dark: #e6edf3;
+      --muted-light: #4a5568;
+      --muted-dark: #9fb0c3;
+      --border-light: #d0d7de;
+      --border-dark: #2d3748;
+      --accent-light: #0f62fe;
+      --accent-dark: #60a5fa;
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+    }
 
-html {
-  font-size: 14px;
-}
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+      }
+    }
 
-body {
-  color: var(--primaryColor);
-  display: grid;
-  font: 1em/1.5 Lato, sans-serif;
-  gap: 2em;
-  grid-template-columns:
-    [full-start]
-    1fr
-    [main-start side-start]
-    minmax(min-content, 12em)
-    [side-end content-start]
-    minmax(min-content, 36em)
-    [main-end content-end]
-    1fr
-    [full-end];
-  grid-template-rows: auto [content] 0;
-  margin-bottom: 4em;
-}
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+      }
+    }
 
-body::before {
-  content: '';
-  grid-column: full;
-  grid-row: content;
-}
+    @media (forced-colors: active) {
+      :root {
+        --bg: Canvas;
+        --surface: Canvas;
+        --text: CanvasText;
+        --muted: GrayText;
+        --border: CanvasText;
+        --accent: LinkText;
+      }
+    }
 
-ol,
-ul {
-  padding-left: 1em;
-}
+    html {
+      box-sizing: border-box;
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
 
-li + li {
-  margin-top: 0.2em;
-}
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
 
-li::marker {
-  color: var(--mutedColor);
-}
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
 
-a {
-  color: var(--linkColor);
-  text-decoration: none;
-  transition: color 0.2s;
-}
+    .container {
+      max-width: 54rem;
+      margin-inline: auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
 
-a:focus,
-a:hover {
-  color: var(--accentColor);
-}
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
 
-h1,
-h2,
-h3,
-h5 {
-  font-weight: normal;
-}
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
 
-h1,
-h2,
-h3 {
-  line-height: 1.2;
-}
+    .site-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
 
-h1 {
-  font-size: var(--scale5);
-}
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
 
-h2 {
-  color: var(--secondaryColor);
-  font-size: var(--scale4);
-}
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
 
-h3 {
-  color: var(--accentColor);
-  font-size: var(--scale3);
-  grid-column: side;
-  margin-bottom: 1rem;
-}
+    .subtitle {
+      margin: 0.35rem 0 0;
+      font-size: 1.15rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
 
-h4 {
-  font-size: var(--scale2);
-}
+    .print-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+      padding: 0.5rem 0.9rem;
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-h5 {
-  font-size: var(--scale1);
-}
+    .print-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
-h6 {
-  font-size: var(--scale0);
-}
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.925rem;
+      color: var(--muted);
+    }
 
-blockquote {
-  border-left: 0.2em solid var(--mutedColor);
-  padding-left: 1em;
-}
+    .summary {
+      margin: 1.15rem 0 0;
+      max-width: 68ch;
+    }
 
-cite {
-  color: var(--secondaryColor);
-  font-style: inherit;
-}
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 1.25rem 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
 
-cite::before {
-  content: '— ';
-}
+    main {
+      display: grid;
+      gap: 2.25rem;
+    }
 
-.masthead {
-  background: var(--mutedColor);
-  display: inherit;
-  gap: inherit;
-  grid-column: full;
-  grid-template-columns: inherit;
-  padding: 4em 0;
-  row-gap: 0;
-}
+    section > h2 {
+      margin: 0 0 1rem;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+    }
 
-.masthead > *,
-section {
-  grid-column: main;
-}
+    .stack {
+      display: grid;
+      gap: 1.5rem;
+    }
 
-article > * + *,
-blockquote > * + * {
-  margin-top: 0.6em;
-}
+    .entry-header {
+      margin-bottom: 0.4rem;
+    }
 
-.stack {
-  display: grid;
-  gap: 1.5em;
-}
+    .entry-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+    }
 
-.grid-list {
-  display: grid;
-  gap: 1em;
-}
+    .entry h3 {
+      margin: 0;
+      font-size: 1.075rem;
+    }
 
-.spaced-list {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+    .entry-date {
+      font-size: 0.875rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
 
-.spaced-list:first-child::before {
-  border-bottom: 1px solid var(--mutedColor);
-  content: '';
-  flex-grow: 1;
-  margin: 0 1em;
-  order: 1;
-}
+    .entry-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
 
-.spaced-list > :nth-child(2) {
-  order: 2;
-}
+    .entry-org {
+      font-weight: 600;
+      color: var(--text);
+    }
 
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  list-style: none;
-  padding: 0;
-}
+    .entry-summary {
+      margin: 0.45rem 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
 
-.tag-list > li {
-  background: var(--mutedColor);
-  margin: 0 0.2em 0.2em 0;
-  padding: 0.2em 0.6em;
-}
+    .entry-highlights {
+      margin: 0.45rem 0 0;
+      padding-inline-start: 1.25rem;
+    }
 
-@media print, (min-width: 48em) {
-  h3 {
-    text-align: right;
-    margin-bottom: inherit;
-  }
+    .entry-highlights li + li {
+      margin-top: 0.3rem;
+    }
 
-  .masthead > *,
-  section {
-    grid-column: content;
-  }
+    .grid-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 1.25rem;
+    }
 
-  section {
-    display: contents;
-  }
+    .skill-group h3,
+    #languages h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.975rem;
+    }
 
-  .grid-list {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-</style>
-  </head>
-  <body>
-      <header class="masthead">
+    .skill-group-extracted {
+      grid-column: 1 / -1;
+      padding: 0.9rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+    }
+
+    .skill-count {
+      color: var(--muted);
+      font-size: 0.8em;
+    }
+
+    .tag-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.85rem;
+    }
+
+    .site-footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --surface: #f6f8fa;
+        --text: #111827;
+        --muted: #4b5563;
+        --border: #d1d5db;
+        --accent: #111827;
+      }
+
+      .container {
+        max-width: none;
+        padding: 0;
+      }
+
+      nav, .print-btn, .site-footer {
+        display: none;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      .entry {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="header-top">
+        <div>
           <h1>Kevin Westropp</h1>
-          <h2>Software Engineering Team Lead at Tipico</h2>
-      </header>
-      <section id="contact">
-        <h3>Contact</h3>
-        <div class="grid-list">
-            <div>
-              <h4>Email</h4>
-              <a href="mailto:mail@kevinpatrickwestropp.com">mail@kevinpatrickwestropp.com</a>
+          <p class="subtitle">Senior Fullstack Software Engineer</p>
+        </div>
+        <button type="button" class="print-btn" id="print-btn">Print / Save PDF</button>
+      </div>
+      <ul class="contact-list">
+        <li>Denver, Colorado</li>
+        <li><a href="mailto:mail@highlanderkev.dev">mail@highlanderkev.dev</a></li>
+        <li><a href="https://www.kevinpatrickwestropp.com" target="_blank" rel="noopener noreferrer">kevinpatrickwestropp.com</a></li>
+        <li><a href="https://gitconnected.com/highlanderkev" target="_blank" rel="noopener noreferrer">gitconnected</a></li>
+          <li><a href="https://github.com/highlanderkev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/kevinwestropp" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+      <p class="summary">Highly accomplished Senior Fullstack Software Engineer with 8+ years of expertise in building scalable, serverless architectures on AWS with TypeScript and Python. Proven leader of cross-functional teams, consistently delivering innovative customer-first experiences and high-impact software solutions that enhance user engagement and drive significant business growth. Passionate about leveraging cutting-edge technologies and AI solutions to transform product experiences in dynamic environments.</p>
+      <nav aria-label="Resume sections">
+        <ul>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#languages">Languages</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="experience" aria-labelledby="heading-experience">
+        <h2 id="heading-experience">Experience</h2>
+        <div class="stack">
+          <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Senior Software Engineer, Full Stack</h3>
+              <span class="entry-date">May 2024 – Present</span>
             </div>
-            <div>
-              <h4>Phone</h4>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://www.cobank.com/" target="_blank" rel="noopener noreferrer">CoBank</a></span>
+              <span class="entry-location">Denver, CO</span>
+            </div>
+          </header>
+          <p class="entry-summary">Tools &amp; Technology: React, Node.js, Python, AWS Lambda, PostgreSQL, CI/CD, Microservices</p>
+          <ul class="entry-highlights">
+              <li>Engineered scalable and modular React components for the cutting-edge HarvestHub web application, significantly enhancing user experience and improving code maintainability.</li>
+              <li>Architected and implemented robust RESTful APIs using Node.js and Python, leveraging AWS Lambda for serverless deployment to optimize performance and reduce operational costs.</li>
+              <li>Designed and optimized complex SQL queries for PostgreSQL database, ensuring efficient data retrieval and manipulation for backend services.</li>
+              <li>Contributed to high-level technical strategy sessions, collaborating with cross-functional teams to drive project planning, resource allocation, and architectural decisions.</li>
+              <li>Implemented modern development methodologies, including CI/CD pipelines and microservices architecture, to align with industry best practices and emerging technologies.</li>
+            </ul>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Software Engineering Team Lead</h3>
+              <span class="entry-date">Feb 2022 – Aug 2023</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://www.tipico.com/" target="_blank" rel="noopener noreferrer">Tipico</a></span>
+              <span class="entry-location">Denver, CO</span>
+            </div>
+          </header>
+          <p class="entry-summary">Tools &amp; Technology: React, Redux, TypeScript, JavaScript, Node.js, Express.js, EJS, Mixpanel, GTM, Docker, Kubernetes</p>
+          <ul class="entry-highlights">
+              <li>Led a talented Product Development team in the development and maintenance of the main sportsbook/betting application, contributing to enhanced user experiences and increased customer engagement.</li>
+              <li>Collaborate closely with stakeholders, product owners, developers, designers, and analysts to coordinate project requirements and ensure successful delivery of software solutions.</li>
+              <li>Mentor and guide developers, fostering their growth in programming skills and methodologies to improve overall team performance.</li>
+              <li>Drive the creation of innovative UX designs that elevate the user experience across various applications, including the sportsbook, portal, and casino.</li>
+              <li>Conduct comprehensive reviews of front-end designs and code development to maintain high quality standards and optimize performance.</li>
+              <li>Partner with Quality Assurance Engineers to expand the robustness of the testing suite, ensuring consistent regression testing and minimal customer issues.</li>
+              <li>Work closely with the Infrastructure team to enhance the Continuous Integration/Continuous Deployment (CICD) pipeline, enabling streamlined and efficient development processes.</li>
+              <li>Provide valuable insights and contribute to the engineering hiring process, improving talent acquisition efforts and ensuring the recruitment of top-notch professionals.</li>
+              <li>Collaborate with Product Management on team capacity planning, facilitating resource allocation and optimizing project execution.</li>
+              <li>Monitor and investigate performance degradation, proactively identifying and resolving issues to optimize application performance.</li>
+              <li>Spearheaded a major overhaul of the data analytics pipeline, starting with front-end customer engagement tracking to better inform development resourcing.</li>
+              <li>Spearheaded the development of an intuitive application orchestration platform, seamlessly integrating with diverse enterprise systems, resulting in a quantifiable reduction in software deployment time and costs.</li>
+              <li>Orchestrated performance optimization initiatives for the core sports betting application, achieving faster response times and enhancing user experience.</li>
+              <li>Implemented a robust mentorship program that accelerated project delivery timelines and boosted team cohesion, significantly increasing individual productivity.</li>
+              <li>Led the redesign of web and mobile interfaces, driving increased user engagement across sports betting, main website, and casino game platforms, ultimately improving customer retention and satisfaction.</li>
+              <li>Conducted comprehensive front-end audits, resulting in a 10% decrease in page load times and improved UI responsiveness, enhancing user satisfaction and supporting business growth.</li>
+              <li>Collaborated with QA teams to enhance testing protocols, reducing customer-reported issues and elevating overall product quality.</li>
+              <li>Partnered with infrastructure teams to streamline deployment processes, reducing release-related incidents and improving system reliability.</li>
+              <li>Refined talent acquisition strategies, successfully onboarding high-caliber engineers, strengthening team capabilities and contributing to project success rates.</li>
+            </ul>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Lead Front-End Engineer</h3>
+              <span class="entry-date">Oct 2020 – Feb 2022</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://brinkshome.com/" target="_blank" rel="noopener noreferrer">Brinks Home Security</a></span>
+              <span class="entry-location">Denver, CO</span>
+            </div>
+          </header>
+          <p class="entry-summary">Tools &amp; Technology: HTML, CSS, Sass, Bootstrap, JavaScript, TypeScript, Vue.js, NuxtJS, Webpack, Contentful, jQuery, Ruby on Rails, Spree, Hubspot, Google Tag Manager, Google Analytics, Jira, Github, Heroku</p>
+          <ul class="entry-highlights">
+              <li>Led the UX Development team responsible for all marketing-related activities, ensuring seamless and engaging user experiences.</li>
+              <li>Coordinated project requirements among stakeholders, developers, consultants, designers, and analysts, ensuring effective collaboration and timely project delivery.</li>
+              <li>Mentored and guided fellow developers, fostering their growth in UX skills and methodologies to enhance the overall capabilities of the team.</li>
+              <li>Developed and implemented new UX designs that streamlined processes and elevated the user experience across various touchpoints.</li>
+              <li>Collaborated with IT teams to build infrastructure and workflows for automating customer lifecycles, resulting in improved efficiency and customer satisfaction.</li>
+              <li>Conducted comprehensive reviews of front-end designs and code development to uphold quality standards and optimize performance.</li>
+              <li>Championed performance improvements across different tech stacks, identifying areas for optimization and implementing relevant enhancements.</li>
+              <li>Acted as the technical point of contact for new UX rebranding efforts, ensuring successful execution and alignment with business objectives.</li>
+              <li>Managed production and DevOps for all front-end code changes, ensuring smooth deployment and minimizing disruptions.</li>
+              <li>Performed code reviews for front-end code changes, maintaining code quality and adhering to best practices.</li>
+              <li>Utilized AWS, Heroku, Git, and other Saas applications as a cloud architect to host and maintain the brinkshome.com domain and subdomains.</li>
+              <li>Managed analytics tracking of user interactions on the site and maintained Google Tag Manager (GTM) tags to ensure accurate data collection.</li>
+              <li>Sole developer responsible for managing and migrating the full Django website from company acquisition to existing customer solution.</li>
+              <li>Spearheaded a team responsible for developing and maintaining cutting-edge customer-facing web applications using Vue.js, Bootstrap, and AWS.</li>
+              <li>Orchestrated cross-functional collaboration, ensuring seamless project execution and timely deliveries across multiple initiatives.</li>
+              <li>Mentored and coached junior developers, fostering skill growth and enhancing overall team performance.</li>
+              <li>Conceptualized and implemented innovative UI/UX designs, streamlining processes and improving user experience across multiple platforms.</li>
+              <li>Conducted thorough code reviews and performance audits to maintain high-quality standards and optimize frontend performance.</li>
+            </ul>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Senior Front-End Engineer</h3>
+              <span class="entry-date">Nov 2018 – Oct 2020</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://brinkshome.com/" target="_blank" rel="noopener noreferrer">Brinks Home Security</a></span>
+              <span class="entry-location">Chicago, IL</span>
+            </div>
+          </header>
+          <p class="entry-summary">Tools &amp; Technology: HTML, CSS, Sass, Bootstrap, JavaScript, TypeScript, Vue.js, NuxtJS, Webpack, Contentful, jQuery, Ruby on Rails, Spree, Hubspot, Google Tag Manager, Google Analytics, Jira, Github, Heroku</p>
+          <ul class="entry-highlights">
+              <li>Developed front-end website components using Vue.js, HTML, CSS, and JavaScript/TypeScript, delivering high-quality and visually appealing user interfaces.</li>
+              <li>Successfully migrated legacy jQuery code to a Vue.js-based implementation, improving code maintainability and enhancing performance.</li>
+              <li>Assisted in setting up and guiding the content authoring solution for marketing, contributing to the establishment of efficient content management practices.</li>
+              <li>Facilitated the migration of legacy Ruby on Rails platforms to a new static web platform powered by Nuxt.js, Contentful, and Netlify, ensuring a modern and scalable architecture.</li>
+              <li>Played a key role in architecting the custom content modeling integration with the front-end system, utilizing Contentful, Nuxt.js, and Netlify to streamline content delivery and enhance user experiences.</li>
+              <li>Conducted code reviews to ensure adherence to high-quality standards, optimizing code efficiency and maintainability.</li>
+              <li>Collaborated closely with UX designers, translating design concepts into functional front-end code and markup.</li>
+              <li>Diagnosed and resolved bugs across the technical stack, ensuring smooth and error-free user experiences.</li>
+              <li>Mentored and guided other developers in front-end development, sharing best practices and fostering a collaborative and growth-oriented team environment.</li>
+              <li>Managed projects from ideation through implementation, ensuring timely delivery and alignment with project goals and objectives.</li>
+              <li>Served as a brand and UI ambassador to other development teams within the organization, promoting consistent design and user interface standards.</li>
+              <li>Led development teams in optimizing user interfaces for efficiency, ensuring high performance and responsiveness.</li>
+              <li>Ensured cross-platform compatibility for all web applications, expanding accessibility and user reach.</li>
+              <li>Collaborated effectively with designers and backend developers to deliver seamless and integrated user experiences.</li>
+              <li>Improved code quality through rigorous testing and comprehensive code reviews, contributing to high-performing and scalable web applications.</li>
+              <li>Implemented best practices for front-end development, enhancing efficiency and maintainability of the codebase.</li>
+            </ul>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Senior UI Developer, Senior Consultant</h3>
+              <span class="entry-date">May 2018 – Nov 2018</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://www.transunion.com/" target="_blank" rel="noopener noreferrer">TransUnion</a></span>
+              <span class="entry-location">Chicago, IL</span>
+            </div>
+          </header>
+          <p class="entry-summary">Tools &amp; Technology: HTML, CSS, Sass, JavaScript, TypeScript, Angular, Webpack, Web Components, Polymer</p>
+          <ul class="entry-highlights">
+              <li>Built new consumer marketing web pages using HTML, CSS, Sass, JavaScript, and TypeScript, incorporating best-in-class development techniques to enhance user experiences.</li>
+              <li>Improved UI designs and optimized front-end code, resulting in visually appealing and performant websites.</li>
+              <li>Focused on performance improvements and optimizations across all TransUnion websites, ensuring fast and seamless user interactions.</li>
+              <li>Assisted in implementing process improvements and optimized development workflows, enhancing efficiency and productivity.</li>
+              <li>Helped the team integrate Agile methodology into existing workflows, promoting iterative development and effective project management.</li>
+              <li>Mentored other developers by conducting code reviews and providing guidance on high-level designs, fostering a culture of continuous learning and growth.</li>
+              <li>Acted as the Product Owner for the site-wide CMS solution, driving the implementation and management of the content management system to streamline content delivery.</li>
+              <li>Led the design and development of critical user interfaces, ensuring intuitive and responsive applications.</li>
+              <li>Optimized application performance, contributing to enhanced user experience and system efficiency.</li>
+              <li>Collaborated effectively with cross-functional teams to integrate UI solutions seamlessly.</li>
+              <li>Delivered high-quality, responsive applications that met client satisfaction and project deadlines.</li>
+              <li>Applied advanced UI/UX principles to improve overall user experience and application usability.</li>
+            </ul>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Senior Front End Developer, Front End Development Consultant</h3>
+              <span class="entry-date">Jul 2017 – May 2018</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://www.accenture.com/" target="_blank" rel="noopener noreferrer">Accenture</a></span>
+              <span class="entry-location">Chicago, IL</span>
+            </div>
+          </header>
+          <p class="entry-summary">Tools &amp; Technology: HTML, CSS, Sass, JavaScript, Angular, Node.js, Express.js, Azure, AWS</p>
+          <ul class="entry-highlights">
+              <li>Collaborated with clients to build new single-page web applications using AngularJS, delivering solutions that met their specific requirements and objectives.</li>
+              <li>Conducted comprehensive code reviews for both external and internal developers, ensuring adherence to high-quality standards and best practices.</li>
+              <li>Leveraged extensive knowledge of web standards and best practices to optimize new projects, improving performance and user experiences.</li>
+              <li>Demonstrated expertise in front-end development, utilizing HTML, CSS, Sass, JavaScript, Angular, Node.js, Express.js, Azure, and AWS to develop robust and scalable applications.</li>
+              <li>Led the design and implementation of a custom authentication framework using Angular and Azure.</li>
+              <li>Established a best practices working group for developers across the organization to share ideas and expand technical skills.</li>
+              <li>Specialized in creating highly responsive and user-friendly web interfaces, enhancing overall accessibility and engagement.</li>
+              <li>Optimized front-end performance and implemented industry best practices for robust application development.</li>
+              <li>Led cross-functional teams and mentored junior developers, fostering skill development and team cohesion.</li>
+              <li>Collaborated with stakeholders to deliver high-quality, cutting-edge projects on time and within budget.</li>
+              <li>Contributed to the development of innovative web solutions, ensuring adherence to design and functional specifications.</li>
+            </ul>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Software Development Engineer II</h3>
+              <span class="entry-date">Jun 2016 – Jul 2017</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://www.egencia.com/" target="_blank" rel="noopener noreferrer">Egencia, an Expedia company</a></span>
+              <span class="entry-location">Chicago, IL</span>
+            </div>
+          </header>
+          <p class="entry-summary">Tools &amp; Technology: HTML, CSS, LESS, JavaScript, jQuery, Backbone.js, Handlebars.js, Mocha, Selenium, C++, Java, Spring Boot, Maven, AWS</p>
+          <ul class="entry-highlights">
+              <li>Utilized agile methodology for the development of the new Egencia Global Home Page, ensuring efficient and iterative development processes.</li>
+              <li>Developed the new Fusion Global Home Page using Java Spring to replace a legacy C++ application, improving scalability and maintainability.</li>
+              <li>Leveraged expertise in Backbone.js, Handlebars.js, and ECMAScript 2016 to implement a new front-end design for the Global Home Page, enhancing user experiences.</li>
+              <li>Wrote new backend Java services to support the development of the new client-side application, ensuring seamless integration and functionality.</li>
+              <li>Played a key role in expanding automation and CICD (Continuous Integration and Continuous Deployment) practices, facilitating faster iteration of features and increasing the robustness of the development workflow.</li>
+              <li>Demonstrated proficiency in a diverse technology stack, including HTML, CSS, LESS, JavaScript, jQuery, Backbone.js, Handlebars.js, Mocha, Selenium, C++, Java, Spring Boot, Maven, and AWS.</li>
+              <li>Designed workshops to expand developers&#39; front-end engineering expertise and incorporate new ECMAScript features into front-end architecture.</li>
+              <li>Designed, developed, and optimized scalable software systems, contributing to significant improvements in system architecture.</li>
+              <li>Collaborated with cross-functional teams to enhance product functionality and deliver new features.</li>
+              <li>Ensured high code quality and performed rigorous testing to maintain system stability and reliability.</li>
+              <li>Led critical projects and addressed complex technical challenges, driving successful project outcomes.</li>
+              <li>Contributed to improving overall development processes and best practices within the engineering team.</li>
+            </ul>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Software Engineer</h3>
+              <span class="entry-date">Aug 2014 – May 2016</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://www.relativity.com/" target="_blank" rel="noopener noreferrer">kCura</a></span>
+              <span class="entry-location">Chicago, IL</span>
+            </div>
+          </header>
+          <p class="entry-summary">Tools &amp; Technology: HTML, CSS, JavaScript, jQuery, .NET, C#, SQL, Angular.js, C++, ASP.NET, Visual Basic, LINQ</p>
+          <ul class="entry-highlights">
+              <li>Developed across the full software stack to expand software functionality and implement new features, utilizing C++, C#, Visual Basic, JavaScript, jQuery, and SQL.</li>
+              <li>Leveraged expertise in MVC, COM, CLR, WebForms, AngularJS, and ASP.NET to extend and enhance the software&#39;s capabilities.</li>
+              <li>Worked within an agile methodology, collaborating with a small team to deliver high-quality software solutions.</li>
+              <li>Contributed to the development of UI data visualization widgets using AngularJS, D3.js, and C3.js, enabling advanced analytics review.</li>
+              <li>Designed endpoints and logic for a PDF printing framework, allowing users to save documents as PDFs in bulk as part of a recent software release.</li>
+              <li>Refactored and extended processing software to handle MS Office Field Codes during document imaging, providing clients with multiple output options.</li>
+              <li>Implemented a new UI framework leveraging AngularJS, delivering a more robust and feature-rich experience for Relativity users.</li>
+              <li>Facilitated and participated in company hackathons to expand cross-collaboration among engineers and experiment with company systems to develop innovative solutions.</li>
+              <li>Developed, tested, and maintained robust software applications throughout their lifecycle.</li>
+              <li>Collaborated with cross-functional teams to deliver high-quality products that met user requirements.</li>
+              <li>Utilized various programming languages and tools effectively to solve complex technical problems.</li>
+              <li>Ensured software adherence to user requirements and industry standards, maintaining high product quality.</li>
+              <li>Contributed to the continuous improvement of software development processes and methodologies.</li>
+            </ul>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Software Developer Intern</h3>
+              <span class="entry-date">Feb 2014 – May 2014</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org">savvo digital sommelier solutions</span>
+              <span class="entry-location">Chicago, IL</span>
+            </div>
+          </header>
+          <p class="entry-summary">Tools &amp; Technology: HTML, CSS, JavaScript, C#, .NET, jQuery</p>
+          <ul class="entry-highlights">
+              <li>Updated the front-end design and functionality of the main ASP.NET web application, improving the user experience and overall appearance.</li>
+              <li>Refactored existing codebase to enhance maintainability and scalability.</li>
+              <li>Programmed new designs using HTML, CSS, JavaScript, jQuery, and C#, ensuring adherence to best practices and coding standards.</li>
+              <li>Collaborated with team members to troubleshoot and resolve issues, ensuring smooth operation of the web application.</li>
+            </ul>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Product Design and QA Intern</h3>
+              <span class="entry-date">Jun 2013 – Sep 2013</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://www.transunion.com/" target="_blank" rel="noopener noreferrer">TransUnion</a></span>
               
             </div>
-            <div>
-              <h4>Website</h4>
-              <a href="https://www.kevinpatrickwestropp.com">www.kevinpatrickwestropp.com</a>
+          </header>
+          <p class="entry-summary">Tools &amp; Technology: iOS, Objective-C, Swift, HTML, CSS, Perl, JavaScript, Java</p>
+          <ul class="entry-highlights">
+              <li>Developed an iPhone application for internal server process monitoring and tracking, enhancing efficiency and productivity.</li>
+              <li>Updated and added functionality to backend web monitoring applications using JavaScript, HTML, and CSS, improving performance and user experience.</li>
+              <li>Tested and wrote documentation for the roll-out of a proprietary content delivery network (CDN), ensuring smooth integration and utilization for international websites.</li>
+            </ul>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>IT Operations Assistant</h3>
+              <span class="entry-date">Oct 2012 – May 2013</span>
             </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://www.zs.com/" target="_blank" rel="noopener noreferrer">ZS Associates</a></span>
+              <span class="entry-location">Evanston, IL</span>
+            </div>
+          </header>
+          <p class="entry-summary">Tools &amp; Technology: MS Office Suite, Internal Inventory Management Systems</p>
+          <ul class="entry-highlights">
+              <li>Acted as the first point of contact for technical support, assisting users with software and hardware issues on a daily basis.</li>
+              <li>Provided prompt and efficient resolution to user inquiries, ensuring minimal disruption to their workflow.</li>
+              <li>Setup and configured cell phones, laptops, iPads, and other hardware, ensuring smooth operation and user satisfaction.</li>
+              <li>Supported IT department initiatives, including roll-outs and hardware updates, contributing to the overall improvement of IT infrastructure and operations.</li>
+            </ul>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Litigation Project Assistant</h3>
+              <span class="entry-date">May 2011 – May 2012</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://www.kirkland.com/" target="_blank" rel="noopener noreferrer">Kirkland &amp; Ellis LLP</a></span>
+              <span class="entry-location">Chicago, IL</span>
+            </div>
+          </header>
+          <p class="entry-summary">Tools &amp; Technology: MS Office Suite, Relativity, Document Management Systems</p>
+          <ul class="entry-highlights">
+              <li>Edited and proofed legal correspondence, court memoranda, and briefs, ensuring accuracy and adherence to established standards.</li>
+              <li>Organized and tracked proceedings using databases such as Autonomy and Relativity, ensuring efficient document management and easy retrieval of information.</li>
+              <li>Conducted research and prepared documentation for attorney team review, contributing to the development of compelling legal strategies.</li>
+              <li>Coordinated projects to streamline work processes within larger team workflows, promoting efficiency and collaboration.</li>
+            </ul>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Production Assistant</h3>
+              <span class="entry-date">Jun 2010 – Apr 2011</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://www.iesabroad.org/" target="_blank" rel="noopener noreferrer">IES Abroad</a></span>
+              <span class="entry-location">Chicago, IL</span>
+            </div>
+          </header>
+          <p class="entry-summary">Tools &amp; Technology: MS Office Suite</p>
+          <ul class="entry-highlights">
+              <li>Cataloged inventory of marketing brochures, education catalogs, and business reports, ensuring accurate tracking and easy access to materials.</li>
+              <li>Maintained high-speed Canon and HP printers, fax machines, and copiers, ensuring their optimal performance and addressing any technical issues that arise.</li>
+              <li>Processed and managed outgoing and incoming mail, packages, and marketing materials, ensuring timely delivery and efficient workflow.</li>
+            </ul>
+        </article>
         </div>
       </section>
-        <section id="about">
-          <h3>About</h3>
-          <article>
-            <p>Experienced software engineer and front-end developer with a proven track record in leading teams, coordinating projects, mentoring developers, and enhancing user experiences. Proficient in various technologies including React, Vue.js, JavaScript, HTML, CSS, and TypeScript. Holds a Master's degree in Computer Science and has a strong commitment to delivering high-quality code and optimizing performance. Also actively involved in volunteer work, mentoring students and contributing to environmental initiatives.</p>
-          </article>
-        </section>
-        <section id="profiles">
-          <h3>Profiles</h3>
-          <div class="grid-list">
-              <div>
-                  <h4>gitconnected</h4>
-                    <a href="https://gitconnected.com/highlanderkev">highlanderkev</a>
-              </div>
-              <div>
-                  <h4>GitHub</h4>
-                    <a href="https://github.com/highlanderkev">highlanderkev</a>
-              </div>
-              <div>
-                  <h4>LinkedIn</h4>
-                    <a href="https://www.linkedin.com/in/kevinpatrickwestropp/">kevinpatrickwestropp</a>
-              </div>
+      <section id="skills" aria-labelledby="heading-skills">
+        <h2 id="heading-skills">Skills</h2>
+        <div class="grid-list">
+          <div class="skill-group">
+            <h3>Programming Languages</h3>
+            <ul class="tag-list"><li>TypeScript</li><li>Python</li><li>Node.js</li></ul>
           </div>
-        </section>
+          <div class="skill-group">
+            <h3>Cloud Platforms &amp; Services</h3>
+            <ul class="tag-list"><li>AWS (Lambda, Fargate, API Gateway, S3)</li><li>Heroku</li><li>Cloudflare</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Databases</h3>
+            <ul class="tag-list"><li>Postgres</li><li>SQL</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Frontend Frameworks</h3>
+            <ul class="tag-list"><li>React</li><li>Vue.js</li><li>Bootstrap</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Architecture &amp; Paradigms</h3>
+            <ul class="tag-list"><li>Serverless Architecture</li><li>Microservices</li><li>RESTful APIs</li><li>Agentic Patterns</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>AI/ML &amp; LLM</h3>
+            <ul class="tag-list"><li>AI/ML</li><li>Deep Learning</li><li>LLM Systems</li><li>Prompt Engineering</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>DevOps &amp; Tools</h3>
+            <ul class="tag-list"><li>CI/CD</li><li>Docker</li><li>Git</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Methodologies &amp; Practices</h3>
+            <ul class="tag-list"><li>Agile Leadership</li><li>Cross-functional Collaboration</li><li>Mentorship</li><li>Technical Strategy</li><li>Code Review</li><li>Performance Optimization</li><li>User Analytics</li></ul>
+          </div>
+          
+        </div>
+      </section>
+      
+      <section id="education" aria-labelledby="heading-education">
+        <h2 id="heading-education">Education</h2>
+        <div class="stack">
+          <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Full Stack Web Development Certification — Computer Software Engineering</h3>
+              <span class="entry-date">Dec 2016 – Dec 2016</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer">Free Code Camp</a></span>
+            </div>
+          </header>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Master of Science (M.S.) — Computer Science</h3>
+              <span class="entry-date">Dec 2012 – Dec 2014</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://www.cdm.depaul.edu/Pages/default.aspx" target="_blank" rel="noopener noreferrer">DePaul University</a></span>
+            </div>
+          </header>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Continuing Professional Development — Computer Programming</h3>
+              <span class="entry-date">Dec 2010 – Dec 2012</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://www.clcillinois.edu/" target="_blank" rel="noopener noreferrer">College of Lake County</a></span>
+            </div>
+          </header>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>Bachelor of Arts — English, Mass Communications</h3>
+              <span class="entry-date">Dec 2004 – Dec 2008</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org"><a href="https://uiowa.edu/" target="_blank" rel="noopener noreferrer">University of Iowa</a></span>
+            </div>
+          </header>
+        </article>
+        <article class="entry">
+          <header class="entry-header">
+            <div class="entry-title-row">
+              <h3>High School Diploma — General</h3>
+              <span class="entry-date">Dec 2000 – Dec 2004</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-org">Lake Forest High School</span>
+            </div>
+          </header>
+        </article>
+        </div>
+      </section>
+      <section id="certificates" aria-labelledby="heading-certificates">
+        <h2 id="heading-certificates">Certificates</h2>
+        <div class="stack">
+          <article class="entry entry-compact">
+          <div class="entry-title-row">
+            <h3>Functional Programming Principles in Scala</h3>
+            <span class="entry-date">Jun 2014</span>
+          </div>
+          <div class="entry-meta"><span class="entry-org">Issued by Coursera Verified Certificates</span></div>
+        </article>
+        <article class="entry entry-compact">
+          <div class="entry-title-row">
+            <h3>The Data Scientist’s Toolbox</h3>
+            <span class="entry-date">Aug 2014</span>
+          </div>
+          <div class="entry-meta"><span class="entry-org">Issued by Coursera</span></div>
+        </article>
+        <article class="entry entry-compact">
+          <div class="entry-title-row">
+            <h3>Relativity Certified Administrator (RCA)</h3>
+            <span class="entry-date">Sep 2014</span>
+          </div>
+          <div class="entry-meta"><span class="entry-org">Issued by kCura</span></div>
+        </article>
+        <article class="entry entry-compact">
+          <div class="entry-title-row">
+            <h3>Web Application Architectures</h3>
+            <span class="entry-date">Sep 2014</span>
+          </div>
+          <div class="entry-meta"><span class="entry-org">Issued by Coursera Verified Certificates</span></div>
+        </article>
+        <article class="entry entry-compact">
+          <div class="entry-title-row">
+            <h3>Learn Java Course</h3>
+            <span class="entry-date">Mar 2016</span>
+          </div>
+          <div class="entry-meta"><span class="entry-org">Issued by Codecademy</span></div>
+        </article>
+        <article class="entry entry-compact">
+          <div class="entry-title-row">
+            <h3>Learn AngularJS 1.X Course</h3>
+            <span class="entry-date">Nov 2015</span>
+          </div>
+          <div class="entry-meta"><span class="entry-org">Issued by Codecademy</span></div>
+        </article>
+        <article class="entry entry-compact">
+          <div class="entry-title-row">
+            <h3><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/TEYSV2N5QY6U" target="_blank" rel="noopener noreferrer">Machine Learning Specialization</a></h3>
+            <span class="entry-date">Sep 2023</span>
+          </div>
+          <div class="entry-meta"><span class="entry-org">Issued by Coursera &amp; DeepLearning.AI</span></div>
+        </article>
+        <article class="entry entry-compact">
+          <div class="entry-title-row">
+            <h3><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/RMRKU5MVQGU4" target="_blank" rel="noopener noreferrer">IBM Full Stack Software Developer Specialization</a></h3>
+            <span class="entry-date">Nov 2023</span>
+          </div>
+          <div class="entry-meta"><span class="entry-org">Issued by Coursera &amp; IBM</span></div>
+        </article>
+        <article class="entry entry-compact">
+          <div class="entry-title-row">
+            <h3><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/FSSLFFKQSCZQ" target="_blank" rel="noopener noreferrer">Mathematics for Machine Learning and Data Science Specialization</a></h3>
+            <span class="entry-date">Oct 2023</span>
+          </div>
+          <div class="entry-meta"><span class="entry-org">Issued by Coursera &amp; DeepLearning.AI</span></div>
+        </article>
+        <article class="entry entry-compact">
+          <div class="entry-title-row">
+            <h3><a href="https://www.coursera.org/account/accomplishments/specialization/W2GT9XF65DXR" target="_blank" rel="noopener noreferrer">Deep Learning Specialization</a></h3>
+            <span class="entry-date">Dec 2023</span>
+          </div>
+          <div class="entry-meta"><span class="entry-org">Issued by Coursera &amp; DeepLearning.AI</span></div>
+        </article>
+        <article class="entry entry-compact">
+          <div class="entry-title-row">
+            <h3><a href="https://www.coursera.org/account/accomplishments/specialization/MG7FMB59M7W6" target="_blank" rel="noopener noreferrer">IBM Data Engineering Specialization</a></h3>
+            <span class="entry-date">Mar 2024</span>
+          </div>
+          <div class="entry-meta"><span class="entry-org">Issued by IBM</span></div>
+        </article>
+        <article class="entry entry-compact">
+          <div class="entry-title-row">
+            <h3><a href="https://www.coursera.org/account/accomplishments/specialization/MRMSTNA3JSDF" target="_blank" rel="noopener noreferrer">Meta Database Engineer Specialization</a></h3>
+            <span class="entry-date">Jan 2024</span>
+          </div>
+          <div class="entry-meta"><span class="entry-org">Issued by Coursera &amp; Meta</span></div>
+        </article>
+        </div>
+      </section>
+      <section id="publications" aria-labelledby="heading-publications">
+        <h2 id="heading-publications">Publications</h2>
+        <div class="stack">
+          <article class="entry entry-compact">
+          <div class="entry-title-row">
+            <h3><a href="https://www.trustradius.com/reviews/travis-ci-2017-01-13-10-25-58?utm_medium=email&amp;utm_source=transactional&amp;utm_campaign=review-published" target="_blank" rel="noopener noreferrer">CICD pipeline for software development</a></h3>
+            <span class="entry-date">Jan 2017</span>
+          </div>
+          <div class="entry-meta"><span class="entry-org">Published by trustradius</span></div>
+          
+        </article>
+        </div>
+      </section>
+      <section id="languages" aria-labelledby="heading-languages">
+        <h2 id="heading-languages">Languages</h2>
+        <div class="grid-list">
+          <div>
+            <h3>English</h3>
+            <p>Native Speaker</p>
+          </div>
+          <div>
+            <h3>German</h3>
+            <p>Elementary</p>
+          </div>
+          <div>
+            <h3>Russian</h3>
+            <p>Elementary</p>
+          </div>
+          <div>
+            <h3>Spanish</h3>
+            <p>Elementary</p>
+          </div>
+          <div>
+            <h3>Kazakh</h3>
+            <p>Elementary</p>
+          </div>
+        </div>
+      </section>
+    </main>
 
-      <section id="work">
-        <h3>Work</h3>
-        <div class="stack">
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Tipico</h4>
-                  <span>
-                    <time datetime="2022-02-01">Jan 2022</time> –
-                    Present
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Software Engineering Team Lead</strong>
-                    <a href="https://www.tipico.com/">www.tipico.com</a>
-                </div>
-              </header>
-                <p>Tools &amp; Technology: React, Redux, Typescript, JavaScript, Node.js, Express.js, EJS, Mixpanel, GTM, Docker, Kubernetes</p>
-                <h5>Highlights</h5>
-                <ul>
-                    <li>Lead a talented UX Development team in the design and development of the main sportsbook application, contributing to enhanced user experiences and increased customer engagement.</li>
-                    <li>Collaborate closely with stakeholders, product owners, developers, designers, and analysts to coordinate project requirements and ensure successful delivery of software solutions.</li>
-                    <li>Mentor and guide developers, fostering their growth in programming skills and methodologies to improve overall team performance.</li>
-                    <li>Drive the creation of innovative UX designs that elevate the user experience across various applications, including the sportsbook, portal, and casino.</li>
-                    <li>Conduct comprehensive reviews of front-end designs and code development to maintain high quality standards and optimize performance.</li>
-                    <li>Partner with Quality Assurance Engineers to expand the robustness of the testing suite, ensuring consistent regression testing and minimal customer issues.</li>
-                    <li>Work closely with the Infrastructure team to enhance the Continuous Integration/Continuous Deployment (CICD) pipeline, enabling streamlined and efficient development processes.</li>
-                    <li>Provide valuable insights and contribute to the engineering hiring process, improving talent acquisition efforts and ensuring the recruitment of top-notch professionals.</li>
-                    <li>Collaborate with Product Management on team capacity planning, facilitating resource allocation and optimizing project execution.</li>
-                    <li>Monitor and investigate performance degradation, proactively identifying and resolving issues to optimize application performance.</li>
-                </ul>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Brinks Home Security</h4>
-                  <span>
-                    <time datetime="2020-10-01">Sep 2020</time> –
-                    <time datetime="2022-02-01">Jan 2022</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Lead Front-End Engineer</strong>
-                    <a href="https://brinkshome.com/">brinkshome.com</a>
-                </div>
-              </header>
-                <p>Tools &amp; Technology: HTML, CSS, Sass, Bootstrap, JavaScript, TypeScript, Vue.js, NuxtJS, Webpack, Contentful, jQuery, Ruby on Rails, Spree, Hubspot, Google Tag Manager, Google Analytics, Jira, Github, Heroku</p>
-                <h5>Highlights</h5>
-                <ul>
-                    <li>Led the UX Development team responsible for all marketing-related activities, ensuring seamless and engaging user experiences.</li>
-                    <li>Coordinated project requirements among stakeholders, developers, consultants, designers, and analysts, ensuring effective collaboration and timely project delivery.</li>
-                    <li>Mentored and guided fellow developers, fostering their growth in UX skills and methodologies to enhance the overall capabilities of the team.</li>
-                    <li>Developed and implemented new UX designs that streamlined processes and elevated the user experience across various touchpoints.</li>
-                    <li>Collaborated with IT teams to build infrastructure and workflows for automating customer lifecycles, resulting in improved efficiency and customer satisfaction.</li>
-                    <li>Conducted comprehensive reviews of front-end designs and code development to uphold quality standards and optimize performance.</li>
-                    <li>Championed performance improvements across different tech stacks, identifying areas for optimization and implementing relevant enhancements.</li>
-                    <li>Acted as the technical point of contact for new UX rebranding efforts, ensuring successful execution and alignment with business objectives.</li>
-                    <li>Managed production and DevOps for all front-end code changes, ensuring smooth deployment and minimizing disruptions.</li>
-                    <li>Performed code reviews for front-end code changes, maintaining code quality and adhering to best practices.</li>
-                    <li>Utilized AWS, Heroku, Git, and other Saas applications as a cloud architect to host and maintain the brinkshome.com domain and subdomains.</li>
-                    <li>Managed analytics tracking of user interactions on the site and maintained Google Tag Manager (GTM) tags to ensure accurate data collection.</li>
-                </ul>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Brinks Home Security</h4>
-                  <span>
-                    <time datetime="2018-11-01">Oct 2018</time> –
-                    <time datetime="2020-10-01">Sep 2020</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Senior Front-End Engineer</strong>
-                    <a href="https://brinkshome.com/">brinkshome.com</a>
-                </div>
-              </header>
-                <p>Tools &amp; Technology: HTML, CSS, Sass, Bootstrap, JavaScript, TypeScript, Vue.js, NuxtJS, Webpack, Contentful, jQuery, Ruby on Rails, Spree, Hubspot, Google Tag Manager, Google Analytics, Jira, Github, Heroku</p>
-                <h5>Highlights</h5>
-                <ul>
-                    <li>Developed front-end website components using Vue.js, HTML, CSS, and JavaScript/TypeScript, delivering high-quality and visually appealing user interfaces.</li>
-                    <li>Successfully migrated legacy jQuery code to a Vue.js-based implementation, improving code maintainability and enhancing performance.</li>
-                    <li>Assisted in setting up and guiding the content authoring solution for marketing, contributing to the establishment of efficient content management practices.</li>
-                    <li>Facilitated the migration of legacy Ruby on Rails platforms to a new static web platform powered by Nuxt.js, Contentful, and Netlify, ensuring a modern and scalable architecture.</li>
-                    <li>Played a key role in architecting the custom content modeling integration with the front-end system, utilizing Contentful, Nuxt.js, and Netlify to streamline content delivery and enhance user experiences.</li>
-                    <li>Conducted code reviews to ensure adherence to high-quality standards, optimizing code efficiency and maintainability.</li>
-                    <li>Collaborated closely with UX designers, translating design concepts into functional front-end code and markup.</li>
-                    <li>Diagnosed and resolved bugs across the technical stack, ensuring smooth and error-free user experiences.</li>
-                    <li>Mentored and guided other developers in front-end development, sharing best practices and fostering a collaborative and growth-oriented team environment.</li>
-                    <li>Managed projects from ideation through implementation, ensuring timely delivery and alignment with project goals and objectives.</li>
-                    <li>Served as a brand and UI ambassador to other development teams within the organization, promoting consistent design and user interface standards.</li>
-                </ul>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>TransUnion</h4>
-                  <span>
-                    <time datetime="2018-05-01">Apr 2018</time> –
-                    <time datetime="2018-11-01">Oct 2018</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Senior UI Developer, Senior Consultant</strong>
-                    <a href="https://www.transunion.com/">www.transunion.com</a>
-                </div>
-              </header>
-                <p>Tools &amp; Technology: HTML, CSS, Sass, JavaScript, TypeScript, Angular, Webpack, Web Components, Polymer</p>
-                <h5>Highlights</h5>
-                <ul>
-                    <li>Built new consumer marketing web pages using HTML, CSS, Sass, JavaScript, and TypeScript, incorporating best-in-class development techniques to enhance user experiences.</li>
-                    <li>Improved UI designs and optimized front-end code, resulting in visually appealing and performant websites.</li>
-                    <li>Focused on performance improvements and optimizations across all TransUnion websites, ensuring fast and seamless user interactions.</li>
-                    <li>Assisted in implementing process improvements and optimized development workflows, enhancing efficiency and productivity.</li>
-                    <li>Helped the team integrate Agile methodology into existing workflows, promoting iterative development and effective project management.</li>
-                    <li>Mentored other developers by conducting code reviews and providing guidance on high-level designs, fostering a culture of continuous learning and growth.</li>
-                    <li>Acted as the Product Owner for the site-wide CMS solution, driving the implementation and management of the content management system to streamline content delivery.</li>
-                </ul>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Accenture</h4>
-                  <span>
-                    <time datetime="2017-07-01">Jun 2017</time> –
-                    <time datetime="2018-05-01">Apr 2018</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Senior Front End Developer, Front End Development Consultant</strong>
-                    <a href="https://www.accenture.com/">www.accenture.com</a>
-                </div>
-              </header>
-                <p>Tools &amp; Technology: HTML, CSS, Sass, JavaScript, Angular, Node.js, Express.js, Azure, AWS</p>
-                <h5>Highlights</h5>
-                <ul>
-                    <li>Collaborated with clients to build new single-page web applications using AngularJS, delivering solutions that met their specific requirements and objectives.</li>
-                    <li>Conducted comprehensive code reviews for both external and internal developers, ensuring adherence to high-quality standards and best practices.</li>
-                    <li>Leveraged extensive knowledge of web standards and best practices to optimize new projects, improving performance and user experiences.</li>
-                    <li>Demonstrated expertise in front-end development, utilizing HTML, CSS, Sass, JavaScript, Angular, Node.js, Express.js, Azure, and AWS to develop robust and scalable applications.</li>
-                </ul>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Egencia, an Expedia company</h4>
-                  <span>
-                    <time datetime="2016-06-01">May 2016</time> –
-                    <time datetime="2017-07-01">Jun 2017</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Software Development Engineer II</strong>
-                    <a href="https://www.egencia.com/">www.egencia.com</a>
-                </div>
-              </header>
-                <p>Tools &amp; Technology: HTML, CSS, LESS, JavaScript, jQuery, Backbone.js, Handlebars.js, Mocha, Selenium, C++, Java, Spring Boot, Maven, AWS</p>
-                <h5>Highlights</h5>
-                <ul>
-                    <li>Utilized agile methodology for the development of the new Egencia Global Home Page, ensuring efficient and iterative development processes.</li>
-                    <li>Developed the new Fusion Global Home Page using Java Spring to replace a legacy C++ application, improving scalability and maintainability.</li>
-                    <li>Leveraged expertise in Backbone.js, Handlebars.js, and ECMAScript 2016 to implement a new front-end design for the Global Home Page, enhancing user experiences.</li>
-                    <li>Wrote new backend Java services to support the development of the new client-side application, ensuring seamless integration and functionality.</li>
-                    <li>Played a key role in expanding automation and CICD (Continuous Integration and Continuous Deployment) practices, facilitating faster iteration of features and increasing the robustness of the development workflow.</li>
-                    <li>Demonstrated proficiency in a diverse technology stack, including HTML, CSS, LESS, JavaScript, jQuery, Backbone.js, Handlebars.js, Mocha, Selenium, C++, Java, Spring Boot, Maven, and AWS.</li>
-                </ul>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>kCura</h4>
-                  <span>
-                    <time datetime="2014-08-01">Jul 2014</time> –
-                    <time datetime="2016-05-01">Apr 2016</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Software Engineer</strong>
-                    <a href="https://www.relativity.com/">www.relativity.com</a>
-                </div>
-              </header>
-                <p>Tools &amp; Technology: HTML, CSS, JavaScript, jQuery, .NET, C#, SQL, Angular.js, C++, ASP.NET, Visual Basic, LINQ</p>
-                <h5>Highlights</h5>
-                <ul>
-                    <li>Developed across the full software stack to expand software functionality and implement new features, utilizing C++, C#, Visual Basic, JavaScript, jQuery, and SQL.</li>
-                    <li>Leveraged expertise in MVC, COM, CLR, WebForms, AngularJS, and ASP.NET to extend and enhance the software&#x27;s capabilities.</li>
-                    <li>Worked within an agile methodology, collaborating with a small team to deliver high-quality software solutions.</li>
-                    <li>Contributed to the development of UI data visualization widgets using AngularJS, D3.js, and C3.js, enabling advanced analytics review.</li>
-                    <li>Designed endpoints and logic for a PDF printing framework, allowing users to save documents as PDFs in bulk as part of a recent software release.</li>
-                    <li>Refactored and extended processing software to handle MS Office Field Codes during document imaging, providing clients with multiple output options.</li>
-                    <li>Implemented a new UI framework leveraging AngularJS, delivering a more robust and feature-rich experience for Relativity users.</li>
-                </ul>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>savvo digital sommelier solutions</h4>
-                  <span>
-                    <time datetime="2014-02-01">Jan 2014</time> –
-                    <time datetime="2014-05-01">Apr 2014</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Software Developer Intern</strong>
-                    <a href=""></a>
-                </div>
-              </header>
-                <p>Tools &amp; Technology: HTML, CSS, JavaScript, C#, .NET, jQuery</p>
-                <h5>Highlights</h5>
-                <ul>
-                    <li>Updated the front-end design and functionality of the main ASP.NET web application, improving the user experience and overall appearance.</li>
-                    <li>Refactored existing codebase to enhance maintainability and scalability.</li>
-                    <li>Programmed new designs using HTML, CSS, JavaScript, jQuery, and C#, ensuring adherence to best practices and coding standards.</li>
-                    <li>Collaborated with team members to troubleshoot and resolve issues, ensuring smooth operation of the web application.</li>
-                </ul>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>TransUnion</h4>
-                  <span>
-                    <time datetime="2013-06-01">May 2013</time> –
-                    <time datetime="2013-09-01">Aug 2013</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Product Design and QA Intern</strong>
-                    <a href="https://www.transunion.com/">www.transunion.com</a>
-                </div>
-              </header>
-                <p>Tools &amp; Technology: iOS, Objective-C, Swift, HTML, CSS, Perl, JavaScript, Java</p>
-                <h5>Highlights</h5>
-                <ul>
-                    <li>Developed an iPhone application for internal server process monitoring and tracking, enhancing efficiency and productivity.</li>
-                    <li>Updated and added functionality to backend web monitoring applications using JavaScript, HTML, and CSS, improving performance and user experience.</li>
-                    <li>Tested and wrote documentation for the roll-out of a proprietary content delivery network (CDN), ensuring smooth integration and utilization for international websites.</li>
-                </ul>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>ZS Associates</h4>
-                  <span>
-                    <time datetime="2012-10-01">Sep 2012</time> –
-                    <time datetime="2013-05-01">Apr 2013</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>IT Operations Assistant</strong>
-                    <a href="https://www.zs.com/">www.zs.com</a>
-                </div>
-              </header>
-                <p>Tools &amp; Technology: MS Office Suite, Internal Inventory Management Systems</p>
-                <h5>Highlights</h5>
-                <ul>
-                    <li>Acted as the first point of contact for technical support, assisting users with software and hardware issues on a daily basis.</li>
-                    <li>Provided prompt and efficient resolution to user inquiries, ensuring minimal disruption to their workflow.</li>
-                    <li>Setup and configured cell phones, laptops, iPads, and other hardware, ensuring smooth operation and user satisfaction.</li>
-                    <li>Supported IT department initiatives, including roll-outs and hardware updates, contributing to the overall improvement of IT infrastructure and operations.</li>
-                </ul>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Kirkland &amp; Ellis LLP</h4>
-                  <span>
-                    <time datetime="2011-05-01">Apr 2011</time> –
-                    <time datetime="2012-05-01">Apr 2012</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Litigation Project Assistant</strong>
-                    <a href="https://www.kirkland.com/">www.kirkland.com</a>
-                </div>
-              </header>
-                <p>Tools &amp; Technology: MS Office Suite, Relativity, Document Management Systems</p>
-                <h5>Highlights</h5>
-                <ul>
-                    <li>Edited and proofed legal correspondence, court memoranda, and briefs, ensuring accuracy and adherence to established standards.</li>
-                    <li>Organized and tracked proceedings using databases such as Autonomy and Relativity, ensuring efficient document management and easy retrieval of information.</li>
-                    <li>Conducted research and prepared documentation for attorney team review, contributing to the development of compelling legal strategies.</li>
-                    <li>Coordinated projects to streamline work processes within larger team workflows, promoting efficiency and collaboration.</li>
-                </ul>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>IES Abroad</h4>
-                  <span>
-                    <time datetime="2010-06-01">May 2010</time> –
-                    <time datetime="2011-04-01">Mar 2011</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Production Assistant</strong>
-                    <a href="https://www.iesabroad.org/">www.iesabroad.org</a>
-                </div>
-              </header>
-                <p>Tools &amp; Technology: MS Office Suite</p>
-                <h5>Highlights</h5>
-                <ul>
-                    <li>Cataloged inventory of marketing brochures, education catalogs, and business reports, ensuring accurate tracking and easy access to materials.</li>
-                    <li>Maintained high-speed Canon and HP printers, fax machines, and copiers, ensuring their optimal performance and addressing any technical issues that arise.</li>
-                    <li>Processed and managed outgoing and incoming mail, packages, and marketing materials, ensuring timely delivery and efficient workflow.</li>
-                </ul>
-            </article>
-        </div>
-      </section>
-      <section id="volunteer">
-        <h3>Volunteer</h3>
-        <div class="stack">
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Chicago Public Schools</h4>
-                  <span>
-                    <time datetime="2015-03-01">Feb 2015</time> –
-                    <time datetime="2016-06-01">May 2016</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Early College STEM (ECSS) Mentor</strong>
-                    <a href=""></a>
-                </div>
-              </header>
-                <p>ECSS connects high school, college, and the world of work through dynamic partnerships and pioneers a new vision for college and career readiness. With a unique 9-14 model, students will receive an associate's degree a six year time frame. CPS, the City Colleges and our corporate sponsors will work together to ensure that students have an opportunity to pursue a career in technology and gain skills for the 21st century workforce, enabling them to realize their full potential.</p>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Lake Forest Open Lands Association</h4>
-                  <span>
-                    <time datetime="2011-03-01">Feb 2011</time> –
-                    <time datetime="2014-05-01">Apr 2014</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Volunteers for Open Lands Education Services (V.O.L.E.S)</strong>
-                    <a href=""></a>
-                </div>
-              </header>
-                <p>A private not-for-profit corporation and land trust that supports land preservation and conservation through educational and community programs and events.</p>
-    <p>http://www.lfola.org/getinvolved/teachaclass.aspx</p>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Peace Corps</h4>
-                  <span>
-                    <time datetime="2008-08-01">Jul 2008</time> –
-                    <time datetime="2009-11-01">Oct 2009</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Education Volunteer</strong>
-                    <a href=""></a>
-                </div>
-              </header>
-                <ul>
-    <li>Researched educational development techniques and applied techniques to educational instruction with local teacher counterpart.</li>
-    <li>Communicated Peace Corps goals and initiatives to Kazakh community members which included journalists, politicians, teachers and law enforcement officials.</li>
-    <li>Created and organized a digital English language laboratory with English language work books, computers, and an Interactive Smart Board.</li>
-    </ul>
-            </article>
-        </div>
-      </section>
-      <section id="education">
-        <h3>Education</h3>
-        <div class="stack">
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Free Code Camp</h4>
-                  <span>
-                    <time datetime="2016-12-01">Nov 2016</time> –
-                    <time datetime="2016-12-01">Nov 2016</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Computer Software Engineering</strong>
-                    <a href="https://www.freecodecamp.org/">www.freecodecamp.org</a>
-                </div>
-              </header>
-                <p>Full Stack Web Development Certification</p>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>DePaul University</h4>
-                  <span>
-                    <time datetime="2012-12-01">Nov 2012</time> –
-                    <time datetime="2014-12-01">Nov 2014</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Computer Science</strong>
-                    <a href="https://www.cdm.depaul.edu/Pages/default.aspx">www.cdm.depaul.edu/Pages/default.aspx</a>
-                </div>
-              </header>
-                <p>Master of Science (M.S.)</p>
-                <h5>Courses</h5>
-                <ul>
-                    <li>CSC 536 - Distributed Systems II</li>
-                    <li>CSC 447 - Concepts of Programming Languages</li>
-                    <li>CSC 421 - Applied Algorithms and Structures</li>
-                    <li>CSC 373 - Computer Systems I</li>
-                    <li>CSC 578 - Neural Networks and Machine Learning</li>
-                    <li>CSC 435 - Distributed Systems</li>
-                    <li>CSC 438 - Framework for Web Application Development</li>
-                    <li>CSC 555 - Mining Big Data</li>
-                    <li>CSC 352 - Database Programming</li>
-                    <li>CSC 374 - Computer Systems II</li>
-                    <li>SE 450 - Object-Oriented Software Development</li>
-                    <li>CSC 552 - Concurrent Software Development</li>
-                    <li>CSC 453 - Database Technologies</li>
-                    <li>CSC 202 - Discrete Structures for Computer Science</li>
-                    <li>CSC 500 - Research Colloquium</li>
-                    <li>CSC 383 - Data Structures and Algorithms in Java</li>
-                </ul>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>College of Lake County</h4>
-                  <span>
-                    <time datetime="2010-12-01">Nov 2010</time> –
-                    <time datetime="2012-12-01">Nov 2012</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>Computer Programming</strong>
-                    <a href="https://www.clcillinois.edu/">www.clcillinois.edu</a>
-                </div>
-              </header>
-                <p>Continuing Professional Development</p>
-                <h5>Courses</h5>
-                <ul>
-                    <li>EITP1211 - Introduction to Programming</li>
-                    <li>EWEB1010 - Creating Web Pages</li>
-                    <li>EPY30412 - Introduction to Python 3 Programming</li>
-                    <li>EJAB0512 - Introduction to Java Programming</li>
-                </ul>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>University of Iowa</h4>
-                  <span>
-                    <time datetime="2004-12-01">Nov 2004</time> –
-                    <time datetime="2008-12-01">Nov 2008</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>English, Mass Communications</strong>
-                    <a href="https://uiowa.edu/">uiowa.edu</a>
-                </div>
-              </header>
-                <p>Bachelor of Arts</p>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Lake Forest High School</h4>
-                  <span>
-                    <time datetime="2000-12-01">Nov 2000</time> –
-                    <time datetime="2004-12-01">Nov 2004</time>
-                  </span>
-                </div>
-                <div class="spaced-list">
-                    <strong>General</strong>
-                    <a href=""></a>
-                </div>
-              </header>
-                <p>High School Diploma</p>
-            </article>
-        </div>
-      </section>
-      <section id="certificates">
-        <h3>Certificates</h3>
-        <div class="stack">
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Functional Programming Principles in Scala</h4>
-                    <time datetime="2014-06-01">May 2014</time>
-                </div>
-                <div class="spaced-list">
-                    <span>
-                      Issued by <strong>Coursera Verified Certificates</strong>
-                    </span>
-                    <a href=""></a>
-                </div>
-              </header>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>The Data Scientist’s Toolbox</h4>
-                    <time datetime="2014-08-01">Jul 2014</time>
-                </div>
-                <div class="spaced-list">
-                    <span>
-                      Issued by <strong>Coursera</strong>
-                    </span>
-                    <a href=""></a>
-                </div>
-              </header>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Relativity Certified Administrator (RCA)</h4>
-                    <time datetime="2014-09-01">Aug 2014</time>
-                </div>
-                <div class="spaced-list">
-                    <span>
-                      Issued by <strong>kCura</strong>
-                    </span>
-                    <a href=""></a>
-                </div>
-              </header>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Web Application Architectures</h4>
-                    <time datetime="2014-09-01">Aug 2014</time>
-                </div>
-                <div class="spaced-list">
-                    <span>
-                      Issued by <strong>Coursera Verified Certificates</strong>
-                    </span>
-                    <a href=""></a>
-                </div>
-              </header>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Learn Java Course</h4>
-                    <time datetime="2016-03-01">Feb 2016</time>
-                </div>
-                <div class="spaced-list">
-                    <span>
-                      Issued by <strong>Codecademy</strong>
-                    </span>
-                    <a href=""></a>
-                </div>
-              </header>
-            </article>
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>Learn AngularJS 1.X Course</h4>
-                    <time datetime="2015-11-01">Oct 2015</time>
-                </div>
-                <div class="spaced-list">
-                    <span>
-                      Issued by <strong>Codecademy</strong>
-                    </span>
-                    <a href=""></a>
-                </div>
-              </header>
-            </article>
-        </div>
-      </section>
-      <section id="publications">
-        <h3>Publications</h3>
-        <div class="stack">
-            <article>
-              <header>
-                <div class="spaced-list">
-                  <h4>CICD pipeline for software development</h4>
-                    <time datetime="2017-01-16">Jan 2017</time>
-                </div>
-                <div class="spaced-list">
-                    <span>
-                      Published by <strong>trustradius</strong>
-                    </span>
-                    <a href="https://www.trustradius.com/reviews/travis-ci-2017-01-13-10-25-58?utm_medium&#x3D;email&amp;utm_source&#x3D;transactional&amp;utm_campaign&#x3D;review-published">www.trustradius.com/reviews/travis-ci-2017-01-13-10-25-58?utm_medium&#x3D;email&amp;utm_source&#x3D;transactional&amp;utm_campaign&#x3D;review-published</a>
-                </div>
-              </header>
-                
-            </article>
-        </div>
-      </section>
-      <section id="skills">
-        <h3>Skills</h3>
-        <div class="grid-list">
-            <div>
-                <h4>Front-End/Web Development</h4>
-                <ul class="tag-list">
-                    <li>HTML</li>
-                    <li>CSS</li>
-                    <li>JavaScript</li>
-                    <li>TypeScript</li>
-                    <li>jQuery</li>
-                    <li>SCSS/SASS</li>
-                    <li>Less</li>
-                    <li>XML</li>
-                </ul>
-            </div>
-            <div>
-                <h4>Web Application Development</h4>
-                <ul class="tag-list">
-                    <li>React</li>
-                    <li>Redux</li>
-                    <li>Next.js</li>
-                    <li>Angular</li>
-                    <li>Vue</li>
-                    <li>Nuxt</li>
-                    <li>Ruby on Rails</li>
-                    <li>Django</li>
-                    <li>Backbone.js</li>
-                    <li>Web2py</li>
-                    <li>Node.js</li>
-                </ul>
-            </div>
-            <div>
-                <h4>Software Development</h4>
-                <ul class="tag-list">
-                    <li>JavaScript</li>
-                    <li>TypeScript</li>
-                    <li>Python</li>
-                    <li>Java</li>
-                    <li>Dart</li>
-                    <li>Golang</li>
-                    <li>Scala</li>
-                </ul>
-            </div>
-            <div>
-                <h4>Agile Project Management</h4>
-                <ul class="tag-list">
-                    <li>Scrum</li>
-                    <li>Kanban</li>
-                    <li>Jira</li>
-                </ul>
-            </div>
-            <div>
-                <h4>DevOps</h4>
-                <ul class="tag-list">
-                    <li>Git</li>
-                    <li>Github Actions</li>
-                    <li>Jenkins</li>
-                    <li>CircleCI</li>
-                </ul>
-            </div>
-            <div>
-                <h4>Cloud Development</h4>
-                <ul class="tag-list">
-                    <li>Microsoft Azure</li>
-                    <li>Amazon Web Services (AWS)</li>
-                    <li>Google Cloud Platform (gcp)</li>
-                    <li>Firebase</li>
-                </ul>
-            </div>
-            <div>
-                <h4>API Development</h4>
-                <ul class="tag-list">
-                    <li>.NET</li>
-                    <li>Dart</li>
-                    <li>Node.js</li>
-                    <li>Golang</li>
-                    <li>Java</li>
-                    <li>Python</li>
-                    <li>Express.js</li>
-                    <li>TypeScript</li>
-                    <li>GraphQL</li>
-                </ul>
-            </div>
-            <div>
-                <h4>Test Driven Development</h4>
-                <ul class="tag-list">
-                    <li>Mocha</li>
-                    <li>Jest</li>
-                    <li>JUnit</li>
-                    <li>Chai</li>
-                    <li>Jasmine</li>
-                    <li>Karma</li>
-                    <li>Puppeteer</li>
-                    <li>Selenium</li>
-                </ul>
-            </div>
-            <div>
-                <h4>Back-End/Database Development</h4>
-                <ul class="tag-list">
-                    <li>SQL</li>
-                    <li>PostgreSQL</li>
-                    <li>MySQL</li>
-                    <li>NoSQL</li>
-                    <li>MongoDB</li>
-                </ul>
-            </div>
-            <div>
-                <h4>Network Programming</h4>
-                <ul class="tag-list">
-                    <li>Java</li>
-                    <li>Scala</li>
-                </ul>
-            </div>
-            <div>
-                <h4>Data Science</h4>
-                <ul class="tag-list">
-                    <li>R</li>
-                    <li>Python</li>
-                </ul>
-            </div>
-        </div>
-      </section>
-      <section id="languages">
-        <h3>Languages</h3>
-        <div class="grid-list">
-            <div>
-                <h4>English</h4>
-              Native Speaker
-            </div>
-            <div>
-                <h4>German</h4>
-              Elementary
-            </div>
-            <div>
-                <h4>Russian</h4>
-              Elementary
-            </div>
-            <div>
-                <h4>Spanish</h4>
-              Elementary
-            </div>
-        </div>
-      </section>
-  </body>
+    <footer class="site-footer">
+      <span>Generated from resume.json</span>
+      <span>Last updated: 2026-12-02</span>
+    </footer>
+  </div>
+
+  <script>
+    const printBtn = document.getElementById('print-btn');
+    if (printBtn) {
+      printBtn.addEventListener('click', () => window.print());
+    }
+  </script>
+</body>
 </html>

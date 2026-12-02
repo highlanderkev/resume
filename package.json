@@ -8,6 +8,7 @@
     "validate": "resume validate",
     "export:pdf": "resume export resume.pdf --format pdf --theme short",
     "export:html": "resume export resume.html --format html --theme direct",
+    "build:site": "node src/generate-site.js",
     "extract": "node src/extract-resumes.js",
     "parse": "node src/resume-parser.js",
     "pipeline": "node src/pipeline.js",

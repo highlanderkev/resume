@@ -116,10 +116,11 @@ jobs:
         run: |
           npm run export:html || true
           npm run export:pdf  || true
+          npm run build:site
 
       - name: Commit and push changes
         if: ${{ inputs.validate_only == 'false' }}
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'feat: update resume via workflow_dispatch [skip ci]'
-          file_pattern: 'resume.json resume.html resume.pdf'
+          file_pattern: 'resume.json resume.html resume.pdf public/index.html'
