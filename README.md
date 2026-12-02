@@ -15,13 +15,13 @@ npm run serve:api   # http://localhost:3000
 
 **API manifest (OpenAPI 3.1):** [`agent-manifest.json`](./agent-manifest.json)
 
-## Validate resume.json
+### Validate resume.json
 
-```
+```bash
 $ resume validate
 ```
 or
-```
+```bash
 $ npm run validate
 ```
 
@@ -42,3 +42,7 @@ See [PIPELINE.md](./PIPELINE.md) for detailed pipeline documentation.
 
 - [resumetrick.com](https://resumetrick.com)
 - [resume.io](https://resume.io)
+- [resumefromspace.com](https://resumefromspace.com/)
+- [https://jobright.ai](https://jobright.ai/)
+- [hello.cv](https://hello.cv/)
+    - [https://kevinwestropp.cv/](https://kevinwestropp.cv/)

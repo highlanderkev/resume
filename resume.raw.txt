@@ -1,0 +1,87 @@
+
+Summary:
+
+Highly accomplished Senior Fullstack Software Engineer with 8+ years of expertise in building scalable, serverless architectures on AWS with TypeScript and Python. 
+Proven leader of cross-functional teams, consistently delivering innovative customer-first experiences and high-impact software solutions that enhance user engagement and drive significant business growth. 
+Passionate about leveraging cutting-edge technologies and AI solutions to transform product experiences in dynamic environments.
+
+Email:
+- kevin.westropp@gmail.com
+
+Links:
+- LinkedIn: https://www.linkedin.com/in/kevinwestropp
+- GitHub: https://github.com/highlanderkev
+- Website: https://kevinpatrickwestropp.com/
+- Portfolio: https://highlanderkev.dev/
+
+Professional Work Experience:
+
+Senior Software Engineer, Full Stack at CoBank
+Dates: May, 2024 - Present
+- Leading backend-heavy development on high-availability web platforms with a focus on serverless, scalable infrastructure and cross-functional product collaboration.
+- Engineered scalable and modular React components for the cutting-edge HarvestHub web application, enhancing user experience and code maintainability
+- Architected and implemented robust RESTful APIs using Node.js and Python, leveraging AWS Lambda for serverless deployment to optimize performance and reduce operational costs
+- Designed and optimized complex SQL queries for PostgreSQL database, ensuring efficient data retrieval and manipulation for backend services
+- Actively contributed to high-level technical strategy sessions, collaborating with cross-functional teams to drive project planning, resource allocation, and architectural decisions
+- Stayed current with industry best practices and emerging technologies, implementing modern development methodologies such as CI/CD pipelines and microservices architecture
+
+
+
+Software Engineering Team Lead (Technical Lead) at Tipico
+Location: Denver, CO 
+Dates: February 20232 to August 2023
+- Led multiple engineering teams on projects, demonstrating strong technical leadership.
+- Architected, built, and tested complex systems within the ensuring scalability and reliability.
+- Collaborated with cross-functional teams to understand customer pain points and iteratively developed solutions.
+- Oversaw the development and improvement of large-scale sportsbetting Javascript/React application.
+- Led and coordinated performance evaluation and improvements across the application tech stack resulting in a 2x reduction in app load time and 3 second reduction in backend response time.
+- Managed many multifaceted technical projects to improve user experience and expand functionality including driving full stack changes.
+- Mentored other more junior engineers and established more collaborative programming models such as peer programming and peer in-person PR reviews as well as fostering a collaborative and test-driven environment.
+- Demonstrated expertise in data modeling and a passion for creating memorable customer experiences.
+- Ensured the delivery of well-structured, easily maintainable, and well-documented code.
+- Contributed to complex product development, utilizing React.
+
+Lead/Senior Front End Engineer at Brinks Home Security
+Location: Chicago, IL
+Dates: NOV 2018 - FEB 2022
+- Led the Product Development team responsible for customer facing web based projects. 
+- Facilitated the migration of legacy Ruby on Rails application to a more streamlined JAMstack solution leveraging Nuxt.js, Heroku and Contentful.
+- Sole developer in charge of managing and migrating the full Django website from company acquisition to existing customer solution.
+
+Senior Front End Developer at Accenture
+Location: Chicago, IL
+Dates: JUL 2017 - MAY 2018
+- Contributed to various Client Projects including leading the implementation of a custom authentication solution utilizing Azure B2B and B2C cross collaboration integrated with Angular.
+- Establish a best practices working group for developers across the organization to share ideas and expand technical skills.
+
+Software Development Engineer II at Egencia
+Location: Chicago, IL
+Dates: JUNE 2016 - JULY 2017
+- Worked on a team responsible for main search functionality utilizing Java Spring Boot, PostgreSQL and React.js.
+- Designed workshops to help expand developers front end engineering expertise and to utilize new Ecmascript features into front end architecture.
+
+Software Engineer at kCura
+Location: Chicago, IL - 
+Dates: AUG 2014 - MAY 2016
+- Worked on multiple projects across the full software tech stack including leading integration and development efforts of newly acquired custom C++ processing solution.
+- Facilitated and participated in company hackathons to expand engineer’s cross collaboration and experiment with company systems to come up with innovative solutions.
+
+
+Education:
+
+DePaul University, Chicago, IL - Master of Science (M.S.), Computer Science
+MAY 2012 - DEC 2014
+
+
+University of Iowa, Iowa City, IA - Bachelor of Arts, English
+AUG 2004 - MAY 2008
+
+
+Continuing Education:
+Meta Database Engineer Professional Certificate (https://coursera.org/share/f5a1ee40268e15544b8832a9e73457e3)
+IBM Full Stack Software Developer Professional Certificate (https://coursera.org/share/5c617a0091e35e1374f3cd8606c6ff13)
+Machine Learning Specialization (https://coursera.org/share/a9e1800c0455b172674a1054bc6b39ff)
+Deep Learning Specialization (https://coursera.org/share/c5bfa60ad75e44ff1e70d25be945da39)
+Mathematics for Machine Learning and Data Science Specialization (https://coursera.org/share/139e1c08c3bd54f0993c34bfcb16fd37)
+
+
